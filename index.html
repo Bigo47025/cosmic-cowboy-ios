@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cosmic Cowboy</title>
+  <meta name="description" content="The Cosmic Cowboy iPhone app: browse homestead dry mixes, save favorites, read how-to-use tips and build an order note to share.">
+  <meta name="theme-color" content="#0b1026">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cosmic Cowboy">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/favicon.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- Shown on anything that is not an iPhone -->
+  <div id="gate" class="gate" hidden>
+    <div class="gate-card">
+      <img src="icons/icon-192.png" alt="" width="96" height="96" class="gate-icon">
+      <h1>This app is made for iPhone</h1>
+      <p>Open this page on your iPhone in <strong>Safari</strong>, then tap <strong>Share</strong> and <strong>Add to Home Screen</strong>.</p>
+      <img src="icons/qr.svg" alt="QR code that opens this page" class="qr" width="200" height="200">
+      <p class="small">Scan with your iPhone camera to open it.</p>
+      <ol class="a2hs">
+        <li>Open the link in Safari on your iPhone.</li>
+        <li>Tap the Share button <span class="share-ico" aria-hidden="true"></span> at the bottom.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong>. Cosmic Cowboy now opens full screen, even offline.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <header class="nav">
+      <button class="back" id="backBtn" hidden aria-label="Back">‹ Back</button>
+      <h1 id="title">Shop</h1>
+      <span class="nav-spacer"></span>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <nav class="tabbar" role="tablist">
+      <button data-tab="shop" class="tab active" role="tab"><span class="ti">✦</span><span>Shop</span></button>
+      <button data-tab="favorites" class="tab" role="tab"><span class="ti">♥</span><span>Favorites</span></button>
+      <button data-tab="order" class="tab" role="tab"><span class="ti">🧾<b id="badge" class="badge" hidden>0</b></span><span>Order</span></button>
+      <button data-tab="about" class="tab" role="tab"><span class="ti">★</span><span>About</span></button>
+    </nav>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
