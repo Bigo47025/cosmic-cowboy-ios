@@ -1,16 +1,22 @@
 <div align="center">
 
-<img src="icons/icon-192.png" width="96" alt="Cosmic Cowboy app icon">
+<a href="https://bigo47025.github.io/cosmic-cowboy-ios/"><img src="docs/hero.png" alt="Cosmic Cowboy for iPhone screenshot" width="100%"></a>
 
 # Cosmic Cowboy for iPhone
 
-**An iPhone-only app for the Cosmic Cowboy homestead goods line.** Browse the dry mixes, save favorites, read how-to-use tips, and build an order note you can send from the iOS share sheet.
+**Browse the mixes, save favorites and share an order note, as a SwiftUI app or a Home Screen web app.**
 
-[![Live](https://img.shields.io/badge/Open_on_iPhone-GitHub_Pages-f2c14e?style=flat-square&labelColor=0b1026)](https://bigo47025.github.io/cosmic-cowboy-ios/)
-[![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS_17%2B-e8742c?style=flat-square&labelColor=0b1026)](ios/)
-[![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square&labelColor=0b1026)](LICENSE)
+<a href="https://bigo47025.github.io/cosmic-cowboy-ios/"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-open-7c5cbf?style=for-the-badge&logo=githubpages&logoColor=white"></a>
+<img alt="Swift" src="https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white">
+<img alt="SwiftUI" src="https://img.shields.io/badge/SwiftUI-0D96F6?style=for-the-badge&logo=swift&logoColor=white">
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
+<a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-3fb950?style=for-the-badge"></a>
+
+### [Open the live app →](https://bigo47025.github.io/cosmic-cowboy-ios/)
 
 </div>
+
+**An iPhone-only app for the Cosmic Cowboy homestead goods line.** Browse the dry mixes, save favorites, read how-to-use tips, and build an order note you can send from the iOS share sheet.
 
 This repo holds the same app built two ways:
 
@@ -19,7 +25,7 @@ This repo holds the same app built two ways:
 
 | Shop | Mix details | Build an order | About |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/shop.png" width="200" alt="Shop tab listing pantry mixes"> | <img src="docs/detail.png" width="200" alt="Buttermilk Pancake detail with how-to-use steps"> | <img src="docs/order.png" width="200" alt="Order tab with three items and a note preview"> | <img src="docs/about.png" width="200" alt="About screen"> |
+| <img src="docs/screenshots/shop.png" width="200" alt="Shop tab listing pantry mixes"> | <img src="docs/screenshots/detail.png" width="200" alt="Buttermilk Pancake detail with how-to-use steps"> | <img src="docs/screenshots/order.png" width="200" alt="Order tab with three items and a note preview"> | <img src="docs/screenshots/about.png" width="200" alt="About screen"> |
 
 ## What it does
 
@@ -43,7 +49,7 @@ The Cosmic Cowboy icon lands on your Home Screen and opens full screen, even wit
 
 On a computer, Android phone or iPad, the page shows a "made for iPhone" screen with a QR code instead. Scan it with your iPhone camera to open the app.
 
-<img src="docs/desktop-gate.png" width="560" alt="Desktop view: This app is made for iPhone, with a QR code">
+<img src="docs/screenshots/desktop-gate.png" width="560" alt="Desktop view: This app is made for iPhone, with a QR code">
 
 ## Open the native app in Xcode
 
@@ -82,14 +88,83 @@ The project is iPhone only (`TARGETED_DEVICE_FAMILY = 1`), portrait, dark mode, 
 | File | What it is |
 | --- | --- |
 | `index.html` | Page, Apple web-app meta tags and the iPhone-only gate |
-| `app.js` | Screens, favorites, order builder and share sheet |
-| `products.js` | The product catalog |
-| `app.css` | iPhone styling with safe-area insets |
+| `assets/js/app.js` | Screens, favorites, order builder and share sheet |
+| `assets/js/products.js` | The product catalog |
+| `assets/css/app.css` | iPhone styling with safe-area insets |
 | `sw.js` | Offline cache |
 | `manifest.webmanifest`, `icons/` | Home Screen icon and app manifest; the QR code is generated ahead of time, with no outside service |
 
 Run it locally with `python3 -m http.server 8000` and open it with an iPhone user agent (for example Safari's or Chrome's device mode set to an iPhone).
 
-## Notes
+## Tech
+
+- Swift
+- SwiftUI
+- JavaScript
+- PWA
+- No build step, no framework, no server: static files on GitHub Pages
+
+## Run locally
+
+```sh
+git clone https://github.com/Bigo47025/cosmic-cowboy-ios.git
+cd cosmic-cowboy-ios
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+## Project structure
+
+```text
+cosmic-cowboy-ios/
+├── assets/
+│   ├── css/  # styles
+│   │   └── app.css
+│   └── js/  # app code
+│       ├── app.js
+│       └── products.js
+├── docs/
+│   ├── screenshots/  # screenshots used in this README
+│   │   ├── about.png
+│   │   ├── desktop-gate.png
+│   │   ├── detail.png
+│   │   ├── order.png
+│   │   └── shop.png
+│   ├── hero.png  # README hero image
+│   └── social-preview.png  # 1280×640 link preview image
+├── icons/
+│   ├── apple-touch-icon.png
+│   ├── favicon.png
+│   ├── icon-192.png
+│   ├── icon-512.png
+│   └── qr.svg
+├── ios/
+│   ├── CosmicCowboy.xcodeproj/  (2 files)
+│   ├── CosmicCowboy/
+│   │   ├── Assets.xcassets/  (6 files)
+│   │   ├── AboutView.swift
+│   │   ├── AppStore.swift
+│   │   ├── ContentView.swift
+│   │   ├── CosmicCowboyApp.swift
+│   │   ├── FavoritesView.swift
+│   │   ├── Models.swift
+│   │   ├── OrderView.swift
+│   │   ├── ProductDetailView.swift
+│   │   ├── ShopView.swift
+│   │   └── Theme.swift
+│   └── project.yml
+├── index.html  # the page (GitHub Pages serves it from the repo root)
+├── LICENSE  # MIT
+├── manifest.webmanifest
+├── README.md
+└── sw.js
+```
+
+## Notes and limits
+
+### Notes
 
 Brand marks belong to Cosmic Cowboy. Directions in the app are general tips; always follow the label on your jar.
+
+## License
+
+Released under the [MIT License](LICENSE).

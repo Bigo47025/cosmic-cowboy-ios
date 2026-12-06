@@ -1,6 +1,6 @@
 // Offline cache for the Cosmic Cowboy iPhone app.
-const CACHE = "cc-ios-v1";
-const SHELL = ["./", "index.html", "app.css", "app.js", "products.js", "manifest.webmanifest",
+const CACHE = "cc-ios-v2";
+const SHELL = ["./", "index.html", "assets/css/app.css", "assets/js/app.js", "assets/js/products.js", "manifest.webmanifest",
   "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon.png", "icons/qr.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
