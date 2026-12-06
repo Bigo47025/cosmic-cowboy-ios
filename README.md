@@ -27,7 +27,7 @@ This repo holds the same app built two ways:
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/shop.png" width="200" alt="Shop tab listing pantry mixes"> | <img src="docs/screenshots/detail.png" width="200" alt="Buttermilk Pancake detail with how-to-use steps"> | <img src="docs/screenshots/order.png" width="200" alt="Order tab with three items and a note preview"> | <img src="docs/screenshots/about.png" width="200" alt="About screen"> |
 
-## What it does
+## Features
 
 - **Catalog** of every Cosmic Cowboy mix: pantry mixes (Buttermilk Biscuit, Country Gravy, Cornbread, Buttermilk Pancake, Cream of Everything, Chicken and Beef Bouillon) and around-the-house blends (laundry powders, scent boosters, fabric softener and simmer pots)
 - **Search** and filter by Pantry or House
@@ -39,7 +39,9 @@ This repo holds the same app built two ways:
 
 Favorites and orders stay on the phone. There is no account and no server.
 
-## Add the web app to your iPhone
+## How it works
+
+### Add the web app to your iPhone
 
 1. Open **[bigo47025.github.io/cosmic-cowboy-ios](https://bigo47025.github.io/cosmic-cowboy-ios/)** in **Safari** on your iPhone.
 2. Tap the **Share** button at the bottom of the screen.
@@ -51,7 +53,7 @@ On a computer, Android phone or iPad, the page shows a "made for iPhone" screen 
 
 <img src="docs/screenshots/desktop-gate.png" width="560" alt="Desktop view: This app is made for iPhone, with a QR code">
 
-## Open the native app in Xcode
+### Open the native app in Xcode
 
 You need a Mac with **Xcode 16 or later**.
 
@@ -71,7 +73,7 @@ The project is iPhone only (`TARGETED_DEVICE_FAMILY = 1`), portrait, dark mode, 
 
 **To ship it on the App Store** you also need a paid Apple Developer Program membership, App Store Connect listing details, and screenshots. Archive with **Product, Archive** and upload from the Organizer.
 
-### Native app files
+#### Native app files
 
 | File | What it is |
 | --- | --- |
@@ -83,7 +85,7 @@ The project is iPhone only (`TARGETED_DEVICE_FAMILY = 1`), portrait, dark mode, 
 | `Theme.swift` | Colors and shared card and badge views |
 | `Assets.xcassets` | App icon, accent color and logo |
 
-## Web app files
+### Web app files
 
 | File | What it is |
 | --- | --- |
