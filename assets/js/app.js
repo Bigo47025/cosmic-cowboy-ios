@@ -62,7 +62,7 @@
     const list = P.filter(p => (filter === "All" || p.group === filter) &&
       (!q || (p.name + " " + p.tagline + " " + p.description).toLowerCase().includes(q)));
     const groups = filter === "All" ? ["Pantry", "Home"] : [filter];
-    let html = `<div class="hero"><img src="icons/icon-192.png" alt=""><div><h2>Cosmic Cowboy</h2><p>Homestead goods with a little stardust.</p></div></div>
+    let html = `<div class="hero"><img src="icons/icon-192.webp" alt="" width="192" height="192"><div><h2>Cosmic Cowboy</h2><p>Homestead goods with a little stardust.</p></div></div>
       <div class="seg" role="tablist">${["All", "Pantry", "Home"].map(f => `<button data-filter="${f}" class="${f === filter ? "on" : ""}">${f === "Home" ? "House" : f}</button>`).join("")}</div>
       <input class="search" id="search" type="search" placeholder="Search mixes" value="${esc(query)}" autocomplete="off">`;
     let any = false;
@@ -129,7 +129,7 @@
   }
 
   function aboutView() {
-    return `<img class="about-logo" src="icons/icon-512.png" alt="Cosmic Cowboy logo">
+    return `<img class="about-logo" src="icons/icon-512.webp" width="512" height="512" alt="Cosmic Cowboy logo">
       <div class="card"><h3>Cosmic Cowboy</h3><p>A small homestead-goods brand from Greater Cincinnati. Jarred dry mixes for the kitchen, plus laundry and simmer-pot blends for around the house.</p></div>
       <div class="card"><h3>Jar sizes</h3><p>Kitchen mixes are typically packed in 8 oz, 32 oz and 64 oz jars.</p></div>
       <div class="card"><h3>Pickup</h3><p>Pickup in Greendale, Indiana.</p></div>

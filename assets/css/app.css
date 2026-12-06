@@ -104,7 +104,7 @@ label.lbl { font-size: 13px; color: var(--muted); display: block; margin-top: 12
 .oline .qty { margin: 0; gap: 8px; }
 .oline .qty button { width: 30px; height: 30px; font-size: 17px; }
 .preview { white-space: pre-wrap; font: 14px/1.45 ui-monospace, Menlo, monospace; color: #dfe2f3; }
-.about-logo { display: block; width: 160px; margin: 8px auto; border-radius: 24px; }
+.about-logo { display: block; width: 160px; height: auto; margin: 8px auto; border-radius: 24px; }
 .toast { position: fixed; left: 50%; bottom: calc(var(--sab) + 84px); transform: translateX(-50%) translateY(20px); opacity: 0;
   background: rgba(242,193,78,.96); color: #1b1300; font-weight: 600; padding: 10px 18px; border-radius: 999px; transition: .25s; pointer-events: none; z-index: 20; white-space: nowrap; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
